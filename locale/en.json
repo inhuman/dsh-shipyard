@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Shipyard",
+    "description": "Approve criteria and files before development, check evidence and accept a result in the right sidebar. Opt in explicitly for each local project; install the Shipyard kit from a local folder or Git with the composer button. Requires Python 3 and an external test run."
+  }
+}

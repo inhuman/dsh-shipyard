@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="shipyard-sea" x1="18" y1="6" x2="18" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#54C1BE"/><stop offset="1" stop-color="#346BC3"/>
+    </linearGradient>
+  </defs>
+  <path d="M13 8h3V6h4v2h3a2 2 0 0 1 2 2v3l-7-2.6-7 2.6v-3a2 2 0 0 1 2-2Zm5 5 11 4-2.8 7.3L18 29l-8.2-4.7L7 17Z" fill="url(#shipyard-sea)"/>
+  <path d="m14 20 2.8 2.8 5-5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
