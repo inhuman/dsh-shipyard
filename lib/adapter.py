@@ -19,9 +19,10 @@ from xml.parsers import expat
 
 
 PINS = {
+    'aggregate': '38a5e6c4d3db05b4eb82329185cf27dd77d2360e632c72d6a1cc7e84e21a70bc',
     'common': '123735c292021b692c6cc4e235464805118562c54b0aa2c420b09354cbf9922a',
     'project': '47fb149692fbbe2c60afe2ad8a377a5bfebee3fea673213684e27b3d844056d4',
-    'journal': '77bcb360751e78122e9deda5ea3b9215afc2c741289d7a0fd55ff0452e9123a7',
+    'journal': '13653e6edc32025a248ab94894d68399c85ed6421c479d9f8b083331eba3b8ab',
 }
 
 
@@ -33,7 +34,9 @@ def load_validators():
     kit = Path('.shipyard')
     if kit.is_symlink() or not kit.is_dir():
         raise ValueError('Нужен локальный комплект Shipyard (.shipyard)')
-    for name, expected in PINS.items():
+    # aggregate импортируется journal: загружаем в порядке зависимостей.
+    for name in ('aggregate', 'common', 'project', 'journal'):
+        expected = PINS[name]
         path = kit / (name + '.py')
         if path.is_symlink() or not path.is_file() or path.stat().st_size > 256 * 1024:
             raise ValueError(f'{path}: нужен штатный валидатор Shipyard')

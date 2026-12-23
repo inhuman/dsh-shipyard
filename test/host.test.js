@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { execFileSync } from 'node:child_process'
-import { chmodSync, cpSync, linkSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { chmodSync, cpSync, existsSync, linkSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { join, resolve, dirname } from 'node:path'
 import { tmpdir } from 'node:os'
 import * as plugin from '../index.js'
@@ -356,4 +356,22 @@ test('XML round-trip and exact approval binding to registry, skill and executabl
   assert.match(f.read('codes.xml'), /<!-- сохранить -->/)
   chmodSync(f.path('AGENTS.md'), 0o755)
   assert.deepEqual((await f.human()).changes, ['AGENTS.md'])
+})
+
+test('new kit ships aggregate module and damaged journal stays guarded', async t => {
+  const f = await fixture(t)
+  // Полный комплект (с aggregate) проходит probe без ошибок.
+  const enabled = await f.human('enable', (await f.human()).token)
+  assert.equal(enabled.phase, 'idle')
+  assert.deepEqual(enabled.problems, [])
+  // Файл aggregate присутствует в развёрнутом комплекте.
+  assert.ok(existsSync(f.path('.shipyard/aggregate.py')))
+  // Повреждение journal (импорт несуществующего модуля) — класс D2:
+  // проект должен уйти в stale с понятным сообщением, а не работать.
+  const before = f.read('.shipyard/journal.py')
+  f.write('.shipyard/journal.py', before.replace('from aggregate import', 'from aggregate_missing import'))
+  assert.equal((await f.human()).phase, 'stale')
+  assert.match((await f.human()).problems[0], /версия валидатора/)
+  f.write('.shipyard/journal.py', before)
+  assert.equal((await f.human()).phase, 'idle')
 })
